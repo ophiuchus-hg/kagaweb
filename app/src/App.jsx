@@ -122,7 +122,7 @@ function App() {
 
   // データ取得
   useEffect(() => {
-    fetch('/data/data.json')
+    fetch('data/data.json')
       .then(res => res.json())
       .then(jsonData => {
         setData(jsonData);
@@ -452,7 +452,7 @@ function App() {
         // クローズアップ画像をダウンロードしてExcelへ埋め込む
         if (pin.closeupPhotoFile) {
           try {
-            const photoUrl = `/data/closeup_photos/${pin.closeupPhotoFile}`;
+            const photoUrl = `data/closeup_photos/${pin.closeupPhotoFile}`;
             const response = await fetch(photoUrl);
             if (response.ok) {
               const blob = await response.blob();
@@ -577,7 +577,7 @@ function App() {
             {/* 全体図面画像 */}
             <img 
               className="overview-image"
-              src="/data/overview_photos/Area4-X-S01-overview.jpg" 
+              src="data/overview_photos/Area4-X-S01-overview.jpg" 
               alt="Overview Map" 
               style={{ width: '100%', height: '100%' }}
             />
@@ -708,7 +708,7 @@ function App() {
                       {pin.closeupPhotoFile ? (
                         <img 
                           className="closeup-photo"
-                          src={`/data/closeup_photos/${pin.closeupPhotoFile}`} 
+                          src={`data/closeup_photos/${pin.closeupPhotoFile}`} 
                           alt="Closeup"
                           loading="lazy"
                         />
