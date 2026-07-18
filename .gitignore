@@ -1,0 +1,17 @@
+# Dependency directories
+app/node_modules/
+node_modules/
+
+# Production build output
+app/dist/
+dist/
+
+# Local agents and config
+.gemini/
+.agents/
+
+# Logs & temp files
+*.log
+*.bak
+.DS_Store
+Thumbs.db
