@@ -14,23 +14,7 @@ import {
   Square
 } from 'lucide-react';
 
-// 画像のBlobからアスペクト比（横/縦）を非同期取得するヘルパー
-const getAspect = (blob) => {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      const aspect = img.naturalWidth / img.naturalHeight;
-      URL.revokeObjectURL(url);
-      resolve(aspect);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      resolve(4 / 3); // エラー時は標準の4:3を返す
-    };
-    img.src = url;
-  });
-};
+
 
 function App() {
   // 簡易パスワード認証状態 (セッションキャッシュから復元)
@@ -455,11 +439,8 @@ function App() {
             const photoUrl = `data/closeup_photos/${pin.closeupPhotoFile}`;
             const response = await fetch(photoUrl);
             if (response.ok) {
-              const blob = await response.blob();
-              const arrayBuffer = await blob.arrayBuffer();
-              
-              // 画像の元のアスペクト比を取得
-              const aspect = await getAspect(blob);
+              const arrayBuffer = await response.arrayBuffer();
+              const aspect = 4 / 3; // すべてのクローズアップ画像のアスペクト比(1600x1200=4:3)に固定し非同期ロードのバグを回避
               
               const imageId = workbook.addImage({
                 buffer: arrayBuffer,
